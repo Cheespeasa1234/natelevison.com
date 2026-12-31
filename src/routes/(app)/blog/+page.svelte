@@ -1,7 +1,6 @@
 <script lang="ts">
-    import { generalSeoTags } from "$lib/frontend_util";
     import { onMount } from "svelte";
-    import PostResult from "./PostResult.svelte";
+    import PostResult from "$lib/components/PostResult.svelte";
     import Seo from "$lib/components/Seo.svelte";
 
     const { data } = $props();
@@ -57,14 +56,10 @@
     });
 </script>
 
-<svelte:head>
-    <Seo
-        title="Blog Search"
-        desc="The official blog search page for Nate Levison's blog. Search with the search bar or the filters, and find the article right for you."
-        keys={[generalSeoTags]}
-        canonUrl="https://natelevison.com/blog"
-    />
-</svelte:head>
+<Seo
+    title="Blog Search"
+    desc="The official blog search page for Nate Levison's blog. Search with the search bar or the filters, and find the article right for you."
+/>
 
 <main>
     <div class="input-group" style="width: fit-content">

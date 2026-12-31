@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Seo from "$lib/components/Seo.svelte";
 
     // How does scattergories work:
     // 1. Pick a letter (not x or y or z etc.)
@@ -68,6 +69,8 @@
     }
 
 </script>
+
+<Seo title="Scattergories" desc="A Scattergories letter and category picker made by Nate Levison." />
 
 <button onclick={start}>Start</button>
 

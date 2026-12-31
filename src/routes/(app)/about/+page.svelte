@@ -1,16 +1,13 @@
 <script lang="ts">
-    import { generalSeoTags, since } from "$lib/frontend_util";
+    import { since } from "$lib/frontend_util";
     import Seo from "$lib/components/Seo.svelte";
 </script>
 
-<svelte:head>
-    <Seo
-        title="About Me"
-        desc="The about me portfolio of Nate Levison. Learn about his passion, his website, and his journey so far. You can also learn about his socials and contact information if necessary."
-        keys={[generalSeoTags, "about", "aboutme", "portfolio"]}
-        canonUrl="https://natelevison.com/about"
-    />
-</svelte:head>
+<Seo
+    title="About Me"
+    desc="The about me portfolio of Nate Levison. Learn about his passion, his website, and his journey so far. You can also learn about his socials and contact information if necessary."
+    keys={["about", "aboutme", "portfolio"]}
+/>
 
 
 <div class="container d-flex main-row" style="gap: 10px; margin-bottom: 10px;">

@@ -6,7 +6,6 @@
     import javascript from "highlight.js/lib/languages/javascript";
     import gdscript from "@exercism/highlightjs-gdscript";
 
-    import { generalSeoTags } from "$lib/frontend_util";
     import type { BlogArticle } from "$lib/blog";
     import { glossarizeParagraph } from "$lib/glossarizer";
     import tippy from "tippy.js";
@@ -84,30 +83,13 @@
         wordCountEst = wordCount(contentEl.innerText);
     });
 
-    const seoTitle = title + " - Blog | Nate Levison";
-    const seoDesc = type === "project" ? 
-        `A blog article about ${tags.join(", ")}, called ${title}, written by Nate Levison`
-        : `A description of Nate Levison's project called ${title}`;
-    const seoKeys = `${tags.join(',')},${generalSeoTags}`;
+    const tagList = tags.filter(Boolean); // An empty <tag> comes through as undefined
+    const seoDesc = type === "project"
+        ? `A description of Nate Levison's project called ${title}.`
+        : `A blog article ${tagList.length ? `about ${tagList.join(", ")}, ` : ""}called ${title}, written by Nate Levison`;
 </script>
 
-<svelte:head>
-    <!-- <link
-        rel="stylesheet"
-        href="https://static.natelevison.com/highlight/styles/github-dark-dimmed.min.css"
-    /> -->
-    <!-- <script
-        defer
-        src="https://static.natelevison.com/highlight/highlight.min.js"
-    ></script> -->
-
-    <Seo 
-        title={title + " - Blog"}
-        desc={type === "project" ? `A description of Nate Levison's project called ${title}.` : `A blog article about ${tags.join(", ")}, called ${title}, written by Nate Levison`}
-        keys={[generalSeoTags, tags]}
-        canonUrl="https://natelevison.com/blog/article/{name}"
-    />
-</svelte:head>
+<Seo title="{title} - Blog" desc={seoDesc} keys={tagList} type="article" published={new Date(created)} />
 
 {#snippet backBtn()}
 

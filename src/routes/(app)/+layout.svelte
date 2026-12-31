@@ -8,7 +8,7 @@
     // import "bootstrap/dist/js/bootstrap.bundle.min.js";
     import "../../style.css";
 
-    import Nav from "../../Nav.svelte";
+    import Nav from "$lib/components/Nav.svelte";
     import { onMount } from "svelte";
 
     const { children } = $props();
@@ -51,18 +51,6 @@
 
     moment().format();
 </script>
-
-<svelte:head>
-    <!-- <link href="/bootstrap-5.3.6-dist/css/bootstrap.min.css" rel="stylesheet" /> -->
-    <script src="/bootstrap-5.3.6-dist/js/bootstrap.bundle.min.js" async></script>
-    <meta name="author" content="Nate Levison" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://natelevison.com/favicon.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://natelevison.com/favicon.png" />
-</svelte:head>
 
 <Nav></Nav>
 

@@ -1,20 +1,16 @@
 <script lang="ts">
-    import Project from "./Project.svelte";
+    import Project from "$lib/components/Project.svelte";
     import Seo from "$lib/components/Seo.svelte";
-    import { generalSeoTags, since } from "$lib/frontend_util";
+    import { since } from "$lib/frontend_util";
     
     const props = $props();
     const projects = props.data.projects;
 </script>
 
-<svelte:head>
-    <Seo
-        title="My Projects"
-        desc="A portfolio of Nate Levison's projects. This page contains descriptions of Nate's proudest programming-related achievements, and can show his experience in his hobby."
-        keys={[generalSeoTags]}
-        canonUrl="https://natelevison.com/projects"
-    />
-</svelte:head>
+<Seo
+    title="My Projects"
+    desc="A portfolio of Nate Levison's projects. This page contains descriptions of Nate's proudest programming-related achievements, and can show his experience in his hobby."
+/>
 
 <h1 class="h2">My Projects</h1>
 
