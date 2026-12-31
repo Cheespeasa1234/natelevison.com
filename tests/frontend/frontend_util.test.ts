@@ -16,9 +16,13 @@ describe("since", () => {
     expect(since(2020, "September")).toBe("5 years");
   });
 
-  it("rounds to nearest 0.25 years", () => {
-    // Feb 2023 → Sep 2025 = 2 years 7 months ≈ 2.58 years → rounds to 2.5
+  it("rounds down to a quarter of a year", () => {
+    // Feb 2023 → Sep 2025 = 2 years 7 months ≈ 2.58 years → 2.5
     expect(since(2023, "February")).toBe("2.5 years");
+    // Jan 2023 → Sep 2025 = 2 years 8 months ≈ 2.67 years, which is closer to 2.75 but still → 2.5
+    expect(since(2023, "January")).toBe("2.5 years");
+    // Under three months does not count yet
+    expect(since(2025, "July")).toBe("0 years");
   });
 
   it("handles when month is after current month", () => {
@@ -31,6 +35,10 @@ describe("since", () => {
   });
 
   it("handles very old date", () => {
-    expect(since(2000, "January")).toMatch(/^\d+(\.\d+)? years$/);
+    expect(since(2000, "January")).toBe("25.5 years");
+  });
+
+  it("accepts short month names", () => {
+    expect(since(2020, "Sep")).toBe("5 years");
   });
 });

@@ -1,12 +1,11 @@
 <script lang="ts">
     // The resume itself is a Google Doc. See src/lib/resume.ts.
     import "bootstrap/dist/css/bootstrap.min.css";
-    import Nav from '../../../Nav.svelte';
+    import Nav from "$lib/components/Nav.svelte";
+    import Seo from "$lib/components/Seo.svelte";
 </script>
 
-<svelte:head>
-    <title>Resume | Nate Levison</title>
-</svelte:head>
+<Seo title="Resume" desc="Nate Levison's resume, to read online or download as a PDF." keys={["resume"]} />
 
 <Nav />
 <div class="buttons">

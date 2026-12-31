@@ -4,7 +4,9 @@
 		"allowJs": true,
 		"checkJs": false,
 		"moduleResolution": "bundler",
-		"esModuleInterop": true
+		"esModuleInterop": true,
+		// VS Code's newer TypeScript only knows expect, test, etc. if they are listed here
+		"types": ["node", "jest"]
 	}
 	// Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
 	// except $lib which is handled by https://svelte.dev/docs/kit/configuration#files

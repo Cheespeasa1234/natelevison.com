@@ -7,6 +7,7 @@
         <tag>ideas</tag>
         <name>we-are-all-stupid</name>
         <title>Stay critical of yourself</title>
+        <enableGlossary></enableGlossary>
     </info>
     <content>
         <html>we-are-all-stupid.html</html>

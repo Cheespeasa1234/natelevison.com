@@ -1,17 +1,26 @@
 <script lang="ts">
-    import { generalSeoTags } from "$lib/frontend_util";
-    import UpdatePost from "./UpdatePost.svelte";
+    import { onMount } from "svelte";
+    import tippy from "tippy.js";
+    import { glossarize } from "$lib/glossarizer";
+    import UpdatePost from "$lib/components/UpdatePost.svelte";
     import Seo from "$lib/components/Seo.svelte";
+
+    let postsEl: HTMLDivElement;
+
+    onMount(() => {
+        glossarize(postsEl);
+        tippy(postsEl.querySelectorAll("[data-tippy-content]"), {
+            appendTo: document.body,
+            inertia: true,
+            animation: "scale",
+        });
+    });
 </script>
 
-<svelte:head>
-    <Seo 
-        title="Update Page | Nate Levison"
-        desc="A changelog and blog of changes to Nate's website, natelevison.com. It also shows some of his personal life throughout the years."
-        keys={[generalSeoTags]}
-        canonUrl="updates"
-    />
-</svelte:head>
+<Seo
+    title="Update Page"
+    desc="A changelog and blog of changes to Nate's website, natelevison.com. It also shows some of his personal life throughout the years."
+/>
 
 <div class="text-center m-3 p-2 d-flex flex-column justify-content-center align-items-center">
     <h1 class="h2">Website Update Page</h1>
@@ -20,7 +29,7 @@
         <button class="btn btn-primary back-btn">Back to blog</button>
     </a>
 </div>
-<div class="posts-container">
+<div bind:this={postsEl} class="posts-container">
     <UpdatePost first id={17} title={"Security Upgrades"} date={"October 25, 2026, 4:38 PM"}>
         <p>
             Even longer time, no see. This update post is regarding recent security changes to this site.

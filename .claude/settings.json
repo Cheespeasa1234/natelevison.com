@@ -1,0 +1,11 @@
+{
+  "attribution": {
+    "commit": ""
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/src/blog-content/**)",
+      "Edit(/src/blog-data/**)"
+    ]
+  }
+}

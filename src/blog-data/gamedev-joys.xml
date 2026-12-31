@@ -8,6 +8,7 @@
         <tag>godot</tag>
         <name>gamedev-joys</name>
         <title>My JOY with Game Development</title>
+        <enableGlossary></enableGlossary>
     </info>
     <content>
         <html>gamedev-joys.html</html>

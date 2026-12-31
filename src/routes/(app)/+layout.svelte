@@ -1,5 +1,4 @@
 <script lang="ts">
-    import moment from "moment";
     import tippy from "tippy.js";
 
     import "tippy.js/dist/tippy.css";
@@ -8,13 +7,15 @@
     // import "bootstrap/dist/js/bootstrap.bundle.min.js";
     import "../../style.css";
 
-    import Nav from "../../Nav.svelte";
+    import Nav from "$lib/components/Nav.svelte";
     import { onMount } from "svelte";
 
     const { children } = $props();
 
     onMount(() => {
-        tippy("[data-tippy-content]", {
+        // Pages load before the layout, and some have already added their own tooltips
+        const untipped = [...document.querySelectorAll("[data-tippy-content]")].filter(el => !("_tippy" in el));
+        tippy(untipped, {
             appendTo: document.body,
             inertia: true,
             animation: "scale",
@@ -46,21 +47,7 @@
         //     button.addEventListener("click", createRipple);
         // }
     });
-
-    moment().format();
 </script>
-
-<svelte:head>
-    <!-- <link href="/bootstrap-5.3.6-dist/css/bootstrap.min.css" rel="stylesheet" /> -->
-    <script src="/bootstrap-5.3.6-dist/js/bootstrap.bundle.min.js" async></script>
-    <meta name="author" content="Nate Levison" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://natelevison.com/favicon.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://natelevison.com/favicon.png" />
-</svelte:head>
 
 <Nav></Nav>
 

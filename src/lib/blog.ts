@@ -54,7 +54,7 @@ export type BlogArticle = {
 
 export function getAllProjects(): Project[] {
     const articleNames = getAllBlogNames().filter(name => name.startsWith("project"));
-    const articles = articleNames.map(name => getBlogArticle(name));
+    const articles = articleNames.map(name => getBlogArticle(name)).filter(article => article?.content.projectData);
     sortById(articles);
     const projects = articles.map(article => article.content.projectData).toReversed();
     return projects;
@@ -191,7 +191,7 @@ export function getBlogArticle(articleName: string): BlogArticle | undefined {
             contentType = "html";
             contentString = content.html._text;
             contentText = fs.readFileSync(path.join("src", "blog-content", contentString), "utf-8").toString();
-            contentUrl = path.join("blog", "article", name);
+            contentUrl = "/blog/article/" + name;
         } else if (content.url) {
             contentType = "url";
             contentString = content.url._text;
@@ -200,7 +200,7 @@ export function getBlogArticle(articleName: string): BlogArticle | undefined {
             contentType = "project";
             contentString = content.project.html._text;
             contentText = fs.readFileSync(path.join("src", "blog-content", contentString), "utf-8").toString();
-            contentUrl = path.join("blog", "article", name);
+            contentUrl = "/blog/article/" + name;
             let projectLinks: ProjectLink[] = [];
             const lnk = content.project.link;
             if (Array.isArray(lnk)) {

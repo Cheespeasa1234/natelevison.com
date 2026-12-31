@@ -6,20 +6,18 @@
     import javascript from "highlight.js/lib/languages/javascript";
     import gdscript from "@exercism/highlightjs-gdscript";
 
-    import { generalSeoTags } from "$lib/frontend_util";
     import type { BlogArticle } from "$lib/blog";
-    import { glossarizeParagraph } from "$lib/glossarizer";
+    import { glossarize } from "$lib/glossarizer";
     import tippy from "tippy.js";
     import Seo from "$lib/components/Seo.svelte";
 
     let mounted = $state(false);
 
-    const props = $props();
-    const article: BlogArticle = props.data.article;
-
-    const { info, content } = article;
-    const { id, created, tags, name, title, enableGlossary, starred, unlisted } = info;
-    const { type, text, projectData } = content;
+    // These are derived because a link to another article swaps the data without reloading the page
+    const { data } = $props();
+    const article: BlogArticle = $derived(data.article);
+    const { created, tags, title, enableGlossary } = $derived(article.info);
+    const { type, text, projectData } = $derived(article.content);
 
     function wordCount(text: string): number {
         // let count: number = 0;
@@ -63,15 +61,20 @@
         hljs.registerLanguage('gdscript', gdscript4);
         hljs.registerAliases(["godot", "gd"], { languageName: "gdscript" });
         mounted = true;
-        const codeBlocks = document.querySelectorAll("pre>code");
+    });
+
+    // Runs for the first article, and again for every article after it
+    $effect(() => {
+        if (!mounted || !text) return;
+
+        const codeBlocks = contentEl.querySelectorAll("pre>code");
         codeBlocks.forEach((codeBlock: any) => {
             hljs.highlightElement(codeBlock);
         });
 
         if (enableGlossary) {
-            const ps = document.querySelectorAll("p");
-            ps.forEach(glossarizeParagraph);
-            tippy("[data-tippy-content]", {
+            glossarize(contentEl);
+            tippy(contentEl.querySelectorAll("[data-tippy-content]"), {
                 appendTo: document.body,
                 inertia: true,
                 animation: "scale",
@@ -84,30 +87,13 @@
         wordCountEst = wordCount(contentEl.innerText);
     });
 
-    const seoTitle = title + " - Blog | Nate Levison";
-    const seoDesc = type === "project" ? 
-        `A blog article about ${tags.join(", ")}, called ${title}, written by Nate Levison`
-        : `A description of Nate Levison's project called ${title}`;
-    const seoKeys = `${tags.join(',')},${generalSeoTags}`;
+    const tagList = $derived(tags.filter(Boolean)); // An empty <tag> comes through as undefined
+    const seoDesc = $derived(type === "project"
+        ? `A description of Nate Levison's project called ${title}.`
+        : `A blog article ${tagList.length ? `about ${tagList.join(", ")}, ` : ""}called ${title}, written by Nate Levison`);
 </script>
 
-<svelte:head>
-    <!-- <link
-        rel="stylesheet"
-        href="https://static.natelevison.com/highlight/styles/github-dark-dimmed.min.css"
-    /> -->
-    <!-- <script
-        defer
-        src="https://static.natelevison.com/highlight/highlight.min.js"
-    ></script> -->
-
-    <Seo 
-        title={title + " - Blog"}
-        desc={type === "project" ? `A description of Nate Levison's project called ${title}.` : `A blog article about ${tags.join(", ")}, called ${title}, written by Nate Levison`}
-        keys={[generalSeoTags, tags]}
-        canonUrl="https://natelevison.com/blog/article/{name}"
-    />
-</svelte:head>
+<Seo title="{title} - Blog" desc={seoDesc} keys={tagList} type="article" published={new Date(created)} />
 
 {#snippet backBtn()}
 
@@ -243,13 +229,6 @@
 
     blockquote > p {
         margin-bottom: 10px;
-    }
-
-    [data-tippy-content] {
-        text-decoration-line: underline;
-        text-decoration-style: dotted;
-        text-decoration-color: gray;
-        cursor: help;
     }
 
     .spoileralert {

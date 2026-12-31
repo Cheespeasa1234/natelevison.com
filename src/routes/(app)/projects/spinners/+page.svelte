@@ -1,8 +1,11 @@
 <script lang="ts">
-    import Menu from "./Menu.svelte";
-    import Logo from "./Logo.svelte";
-    import BusinessCard from "./BusinessCard.svelte";
+    import Seo from "$lib/components/Seo.svelte";
+    import Menu from "$lib/components/spinners/Menu.svelte";
+    import Logo from "$lib/components/spinners/Logo.svelte";
+    import BusinessCard from "$lib/components/spinners/BusinessCard.svelte";
 </script>
+
+<Seo title="Spinners" desc="A menu and business card design for an ice cream shop, made by Nate Levison." />
 
 <main style="display: flex;">
     <Menu />

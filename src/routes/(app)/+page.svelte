@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { generalSeoTags } from "$lib/frontend_util";
     import { onMount } from "svelte";
     import Seo from "$lib/components/Seo.svelte";
 
@@ -66,14 +65,10 @@
     const letters = "natelevison.com!".split("");
 </script>
 
-<svelte:head>
-    <Seo
-        title="Home"
-        desc="Nate Levison's official website homepage. Find socials, projects, blog, and read more about Nate."
-        keys={[generalSeoTags]}
-        canonUrl="https://natelevison.com"
-    />
-</svelte:head>
+<Seo
+    title="Home"
+    desc="Nate Levison's official website homepage. Find socials, projects, blog, and read more about Nate."
+/>
 
 <div class="home-title">
     <h1 class="floatyletterpre mb-0">Welcome to</h1>
@@ -157,7 +152,7 @@
                         <a href="/about" class="m-1 btn btn-primary">About Me</a>
                         <a href="/projects" class="m-1 btn btn-primary">My Projects</a>
                         <a target="_blank" href="mailto:nate@natelevison.com" class="m-1 btn btn-primary">Email</a>
-                        <a target="_blank" href="https://github.com" class="m-1 btn btn-primary">GitHub Profile</a>
+                        <a target="_blank" href="https://github.com/Cheespeasa1234" class="m-1 btn btn-primary">GitHub Profile</a>
                     </div>
                 </div>
             </div>

@@ -1,22 +1,10 @@
 <script lang="ts">
     import type { BlogArticle } from "$lib/blog";
-    import { onMount } from "svelte";
 
-    const { result, index }: { result: BlogArticle, index: number } = $props();
-
-    function clicked() {
-        window.location.href = result.content.url;
-    }
-
-    function removeHTML(str: string) {
-        const d = document.createElement("div");
-        d.innerHTML = str;
-        return d.innerText || d.textContent;
-    }
+    const { result, index }: { result: { info: BlogArticle["info"], url: string }, index: number } = $props();
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events -->
-<div class="card mb-2" onclick={clicked} role="link" tabindex={index}>
+<div class="card mb-2">
     {#if index === 0}
         <div class="card-header">
             Top Result
@@ -24,7 +12,8 @@
     {/if}
     <div class="card-body">
         <h5 class="card-title">
-            {result.info.title}
+            <!-- stretched-link makes the whole card clickable -->
+            <a href={result.url} class="stretched-link text-reset text-decoration-none">{result.info.title}</a>
         </h5>
         <h6 class="card-subtitle mb-2 text-body-secondary">Published {new Date(result.info.created).toLocaleDateString()}</h6>
         <div class="post-tags card-text">

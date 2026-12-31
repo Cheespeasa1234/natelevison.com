@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { error } from "@sveltejs/kit";
+import { error, redirect } from "@sveltejs/kit";
 import { getBlogArticle, getAllBlogNames, isNameRealArticle } from "$lib/blog";
 import { HTTP } from '$lib/apis';
 
@@ -17,6 +17,11 @@ export const load: PageServerLoad = ({ params }) => {
         return error(HTTP.INTERNAL_SERVER_ERROR, `Article ${name} could not be parsed. (2)`);
     }
     
+    // Some articles only point to another page, and have no text of their own
+    if (article.content.type === "url") {
+        return redirect(HTTP.TEMPORARY_REDIRECT, article.content.url);
+    }
+
     return {
         article
     }

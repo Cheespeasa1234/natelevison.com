@@ -19,7 +19,7 @@ function getSitemapString(): string {
         const url = article.content.url;
         const starred = article.info.starred;
 
-        const fullUrl = `https://natelevison.com/${url}`;
+        const fullUrl = `https://natelevison.com${url}`;
         const lastMod = new Date(created).toISOString();
         
         console.log(fullUrl);

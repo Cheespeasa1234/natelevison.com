@@ -6,6 +6,11 @@
     }
 </script>
 
+<svelte:head>
+    <!-- Runs the menu button and the More dropdown -->
+    <script src="/bootstrap-5.3.6-dist/js/bootstrap.bundle.min.js" async></script>
+</svelte:head>
+
 <nav class="navbar navbar-expand-lg bg-body-secondary">
     <div class="container-fluid">
         <a class="navbar-brand" href="/">
