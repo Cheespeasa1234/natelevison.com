@@ -1,14 +1,14 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import tippy from "tippy.js";
-    import { glossarizeParagraph } from "$lib/glossarizer";
+    import { glossarize } from "$lib/glossarizer";
     import UpdatePost from "$lib/components/UpdatePost.svelte";
     import Seo from "$lib/components/Seo.svelte";
 
     let postsEl: HTMLDivElement;
 
     onMount(() => {
-        postsEl.querySelectorAll("p").forEach(glossarizeParagraph);
+        glossarize(postsEl);
         tippy(postsEl.querySelectorAll("[data-tippy-content]"), {
             appendTo: document.body,
             inertia: true,

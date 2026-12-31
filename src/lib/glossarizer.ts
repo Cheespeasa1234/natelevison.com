@@ -44,18 +44,31 @@ const patterns = Object.entries(glossary).map(([term, definition]) => ({
     regex: new RegExp(`(?<![\\w.])${term}s?(?!\\w)`, "i"),
 }));
 
+/** The elements that each get their own definitions. */
+const BLOCKS = "p, li";
+
 /**
- * Underlines the first mention of each glossary term in a paragraph, and attaches its definition as a tooltip.
- * Only the visible text is searched, so links and other attributes are left alone.
- * @param element The paragraph to add definitions to
+ * Adds definitions to every paragraph and list item in part of a page.
+ * @param container The part of the page to look through
  */
-export function glossarizeParagraph(element: HTMLParagraphElement) {
+export function glossarize(container: HTMLElement) {
+    container.querySelectorAll<HTMLElement>(BLOCKS).forEach(glossarizeParagraph);
+}
+
+/**
+ * Underlines the first mention of each glossary term in a paragraph or list item, and attaches its definition as a tooltip.
+ * Only the visible text is searched, so links and other attributes are left alone.
+ * @param element The paragraph or list item to add definitions to
+ */
+export function glossarizeParagraph(element: HTMLElement) {
     for (const { regex, definition } of patterns) {
         const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) {
             const text = walker.currentNode as Text;
             // Don't put a definition inside of another one
             if (text.parentElement?.closest(".gloss")) continue;
+            // A list inside of a list item gets its own turn
+            if (text.parentElement?.closest(BLOCKS) !== element) continue;
 
             const match = regex.exec(text.data);
             if (!match) continue;

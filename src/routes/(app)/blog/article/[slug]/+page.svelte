@@ -7,7 +7,7 @@
     import gdscript from "@exercism/highlightjs-gdscript";
 
     import type { BlogArticle } from "$lib/blog";
-    import { glossarizeParagraph } from "$lib/glossarizer";
+    import { glossarize } from "$lib/glossarizer";
     import tippy from "tippy.js";
     import Seo from "$lib/components/Seo.svelte";
 
@@ -73,8 +73,7 @@
         });
 
         if (enableGlossary) {
-            const ps = contentEl.querySelectorAll("p");
-            ps.forEach(glossarizeParagraph);
+            glossarize(contentEl);
             tippy(contentEl.querySelectorAll("[data-tippy-content]"), {
                 appendTo: document.body,
                 inertia: true,
