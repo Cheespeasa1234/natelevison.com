@@ -1,5 +1,4 @@
 <script lang="ts">
-    import moment from "moment";
     import tippy from "tippy.js";
 
     import "tippy.js/dist/tippy.css";
@@ -48,8 +47,6 @@
         //     button.addEventListener("click", createRipple);
         // }
     });
-
-    moment().format();
 </script>
 
 <Nav></Nav>
