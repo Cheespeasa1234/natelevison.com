@@ -43,4 +43,15 @@ describe("resume from Google Docs", () => {
         google.mockImplementation(async () => pdf("shared now"));
         expect(text(await getResumePdf())).toBe("shared now");
     });
+
+    test("waits before asking again after a failure", async () => {
+        google.mockImplementation(async () => new Response("no", { status: 500, headers: { "content-type": "application/pdf" } }));
+        expect(await getResumePdf()).toBeNull();
+        now += 29 * 1000;
+        await getResumePdf();
+        expect(google).toHaveBeenCalledTimes(1);
+        now += 1000;
+        await getResumePdf();
+        expect(google).toHaveBeenCalledTimes(2);
+    });
 });
