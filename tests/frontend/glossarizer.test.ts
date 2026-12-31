@@ -1,5 +1,5 @@
 // glossarizeParagraph.test.ts
-import { glossarizeParagraph } from "../../src/lib/glossarizer";
+import { glossarize, glossarizeParagraph } from "../../src/lib/glossarizer";
 
 describe("glossarizeParagraph", () => {
   let p: HTMLParagraphElement;
@@ -119,5 +119,30 @@ describe("glossarizeParagraph", () => {
     glossarizeParagraph(p);
     expect(p.querySelector("a")?.getAttribute("href")).toBe("/CSS");
     expect(p.querySelector(".gloss")?.textContent).toBe("CSS");
+  });
+});
+
+describe("glossarize", () => {
+  const glossed = (html: string) => {
+    const page = document.createElement("div");
+    page.innerHTML = html;
+    glossarize(page);
+    return [...page.querySelectorAll(".gloss")].map(e => `${e.closest("p, li")?.id}: ${e.textContent}`);
+  };
+
+  it("looks in paragraphs and in both kinds of list", () => {
+    expect(glossed(`<p id="p">CSS</p><ul><li id="ul">CSS</li></ul><ol><li id="ol">CSS</li></ol>`)).toEqual(["p: CSS", "ul: CSS", "ol: CSS"]);
+  });
+
+  it("leaves headings and code blocks alone", () => {
+    expect(glossed(`<h2>CSS</h2><pre><code>CSS</code></pre>`)).toEqual([]);
+  });
+
+  it("explains a term once per item when lists are nested", () => {
+    expect(glossed(`<ul><li id="out">CSS and CSS<ul><li id="in">CSS and CSS</li></ul></li></ul>`)).toEqual(["out: CSS", "in: CSS"]);
+  });
+
+  it("explains a term once in a list item that holds a paragraph", () => {
+    expect(glossed(`<ul><li id="li"><p id="p">CSS and CSS</p></li></ul>`)).toEqual(["p: CSS"]);
   });
 });
