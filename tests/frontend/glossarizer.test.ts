@@ -1,8 +1,11 @@
 // glossarizeParagraph.test.ts
-import { glossarize, glossarizeParagraph } from "../../src/lib/glossarizer";
+import { glossarize, glossarizeParagraph, definitionHtml, termPattern } from "../../src/lib/glossarizer";
 
 describe("glossarizeParagraph", () => {
   let p: HTMLParagraphElement;
+
+  /** What the first tooltip says, without any bold */
+  const tooltip = () => p.querySelector(".gloss")?.getAttribute("data-tippy-content")?.replace(/<\/?b>/g, "");
 
   beforeEach(() => {
     p = document.createElement("p");
@@ -11,22 +14,22 @@ describe("glossarizeParagraph", () => {
   it("wraps a single glossary term (API)", () => {
     p.innerHTML = "The API is useful.";
     glossarizeParagraph(p);
-    expect(p.innerHTML).toContain(
-      `<span class="gloss" data-tippy-content="An API, or Application Programming Interface, consists of functions and protocols that enable one software program or application to interact with another.">API</span>`
-    );
+    expect(p.querySelector(".gloss")?.textContent).toBe("API");
+    expect(p.querySelector(".gloss")?.getAttribute("data-tippy-allowHTML")).toBe("true");
+    expect(tooltip()).toContain("Application Programming Interface");
   });
 
   it("wraps CSS glossary term", () => {
     p.innerHTML = "We use CSS for styling.";
     glossarizeParagraph(p);
     expect(p.innerHTML).toContain("class=\"gloss\"");
-    expect(p.innerHTML).toContain("Cascading Style Sheets");
+    expect(tooltip()).toContain("Cascading Style Sheets");
   });
 
   it("wraps JS alias correctly", () => {
     p.innerHTML = "JS is widely used.";
     glossarizeParagraph(p);
-    expect(p.innerHTML).toContain("JS is a common abbreviation for JavaScript");
+    expect(tooltip()).toContain("JS is a common abbreviation for JavaScript");
     expect(p.innerHTML).toContain(">JS<");
   });
 
@@ -105,7 +108,9 @@ describe("glossarizeParagraph", () => {
   it("skips a longer word and explains the real term after it", () => {
     p.innerHTML = "JSON came from JS.";
     glossarizeParagraph(p);
-    expect(p.innerHTML).toMatch(/^JSON came from <span class="gloss"[^>]*>JS<\/span>\.$/);
+    expect(p.textContent).toBe("JSON came from JS.");
+    expect(p.firstChild?.textContent).toBe("JSON came from ");
+    expect([...p.querySelectorAll(".gloss")].map(e => e.textContent)).toEqual(["JS"]);
   });
 
   it("does not touch links or other attributes", () => {
@@ -144,5 +149,37 @@ describe("glossarize", () => {
 
   it("explains a term once in a list item that holds a paragraph", () => {
     expect(glossed(`<ul><li id="li"><p id="p">CSS and CSS</p></li></ul>`)).toEqual(["p: CSS"]);
+  });
+});
+
+describe("termPattern", () => {
+  const found = (term: string, text: string) => termPattern(term).exec(text)?.[0];
+
+  it.each([
+    ["server", "servers"], ["patch", "patches"], ["thread", "threading"], ["asynchronous", "asynchronously"],
+    ["dynamic", "dynamically"], ["library", "libraries"], ["query", "querying"], ["iterate", "iterating"],
+    ["template", "templated"], ["commit", "committed"], ["bug", "bugs"], ["C++", "c++"],
+  ])("finds %s in %s", (term, word) => {
+    expect(found(term, `some ${word}, here`)).toBe(word);
+    expect(found(term, `some ${term}, here`)).toBe(term);
+  });
+
+  it.each([
+    ["js", "json"], ["java", "javascript"], ["ai", "aid"], ["ip", "ipad"], ["css", "the.css"],
+    ["server", "observers"], ["express", "expressed"], ["rust", "rusted"],
+  ])("does not find %s in %s", (term, word) => {
+    expect(found(term, `some ${word}, here`)).toBeUndefined();
+  });
+});
+
+describe("definitionHtml", () => {
+  it.each([
+    ["An *API* is useful.", "An <b>API</b> is useful."],
+    ["*Java Swing* and *C++*", "<b>Java Swing</b> and <b>C++</b>"],
+    ["No bold here.", "No bold here."],
+    ["2 * 3 * 4 and one * alone", "2 * 3 * 4 and one * alone"],
+    ["The *<p>* tag & more", "The <b>&lt;p&gt;</b> tag &amp; more"],
+  ])("turns %s into HTML", (definition, html) => {
+    expect(definitionHtml(definition)).toBe(html);
   });
 });
