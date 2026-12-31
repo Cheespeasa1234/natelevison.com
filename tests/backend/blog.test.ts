@@ -143,7 +143,7 @@ describe("getBlogArticle", () => {
             id: 7, created: 1000, tags: ["one"], name: "t", title: "T",
             enableGlossary: false, starred: false, unlisted: false,
         });
-        expect(single?.content.url).toBe("blog/article/t");
+        expect(single?.content.url).toBe("/blog/article/t");
 
         useArticle("<tag>one</tag><tag>two</tag>", "<html>t.html</html>");
         expect(blog.getBlogArticle("t")?.info.tags).toEqual(["one", "two"]);
@@ -166,7 +166,7 @@ describe("getBlogArticle", () => {
         expect(content?.type).toBe("project");
         expect(content?.projectData).toEqual({
             name: "T", code: "t", desc: "D", start: "2023", end: "2024", tags: ["one"],
-            links: [{ url: "https://a.com", name: "a" }, { url: "blog/article/t", name: "Read More" }],
+            links: [{ url: "https://a.com", name: "a" }, { url: "/blog/article/t", name: "Read More" }],
         });
 
         useArticle("<tag>one</tag>", project(link("a") + link("b")));
@@ -193,5 +193,14 @@ describe("getBlogArticle", () => {
                 : "HTML content";
         });
         expect(blog.getAllProjects().map(p => p.name)).toEqual(["project-old", "project-new"]);
+
+        // One that can't be read is skipped
+        ids["project-broken"] = NaN;
+        const log = jest.spyOn(console, "error").mockImplementation(() => {});
+        const read = mockedFs.readFileSync.getMockImplementation()!;
+        mockedFs.readdirSync.mockReturnValue(Object.keys(ids).map(n => n + ".xml") as unknown as fs.Dirent<NonSharedBuffer>[]);
+        mockedFs.readFileSync.mockImplementation((file, ...rest) => String(file).includes("broken") ? "<article>" : read(file, ...rest));
+        expect(blog.getAllProjects().map(p => p.name)).toEqual(["project-old", "project-new"]);
+        log.mockRestore();
     });
 });
