@@ -56,6 +56,16 @@ describe("blog search", () => {
         expect(names("?name=secret")).not.toContain("secret");
     });
 
+    test("does not send the text of the articles", () => {
+        const [result] = search("").data.results;
+        expect(Object.keys(result).sort()).toEqual(["info", "url"]);
+    });
+
+    test("leaves out an article that can't be read, and still lists the rest", () => {
+        jest.mocked(blog.getAllBlogNames).mockReturnValue(["egg-ranking", "broken", "free-will"]);
+        expect(names("")).toEqual(["free-will", "egg-ranking"]);
+    });
+
     test("refuses a sort it does not know", () => {
         const result = search("?sort=banana");
         expect(result.success).toBe(false);
