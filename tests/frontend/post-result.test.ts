@@ -3,7 +3,7 @@ import { cleanup, render } from "../helpers/render";
 
 const result = (info = {}) => ({
     info: { id: 1, created: new Date(2025, 5, 20).getTime(), tags: ["food", "ranking"], name: "eggs", title: "Egg Ranking", enableGlossary: false, starred: false, unlisted: false, ...info },
-    content: { type: "html", file: "eggs.html", url: "blog/article/eggs" },
+    url: "/blog/article/eggs",
 });
 
 describe("PostResult", () => {
@@ -14,6 +14,12 @@ describe("PostResult", () => {
         expect(el.querySelector(".card-title")?.textContent?.trim()).toBe("Egg Ranking");
         expect(el.textContent).toContain(new Date(2025, 5, 20).toLocaleDateString());
         expect([...el.querySelectorAll(".post-tag")].map(t => t.textContent)).toEqual(["food", "ranking"]);
+    });
+
+    it("is a real link, so it can be opened in a new tab", () => {
+        const link = render(PostResult, { result: result(), index: 1 }).querySelector("a");
+        expect(link?.getAttribute("href")).toBe("/blog/article/eggs");
+        expect(link?.textContent).toBe("Egg Ranking");
     });
 
     it("only calls the first one the top result", () => {
