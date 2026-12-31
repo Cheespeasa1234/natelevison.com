@@ -7,6 +7,7 @@
         <tag>free-will</tag>
         <name>wrong-about-free-will</name>
         <title>I was wrong about free will.</title>
+        <enableGlossary></enableGlossary>
     </info>
     <content>
         <html>wrong-about-free-will.html</html>

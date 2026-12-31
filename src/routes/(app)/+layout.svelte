@@ -14,7 +14,9 @@
     const { children } = $props();
 
     onMount(() => {
-        tippy("[data-tippy-content]", {
+        // Pages load before the layout, and some have already added their own tooltips
+        const untipped = [...document.querySelectorAll("[data-tippy-content]")].filter(el => !("_tippy" in el));
+        tippy(untipped, {
             appendTo: document.body,
             inertia: true,
             animation: "scale",

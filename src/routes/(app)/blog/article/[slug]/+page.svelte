@@ -69,9 +69,9 @@
         });
 
         if (enableGlossary) {
-            const ps = document.querySelectorAll("p");
+            const ps = contentEl.querySelectorAll("p");
             ps.forEach(glossarizeParagraph);
-            tippy("[data-tippy-content]", {
+            tippy(contentEl.querySelectorAll("[data-tippy-content]"), {
                 appendTo: document.body,
                 inertia: true,
                 animation: "scale",
@@ -243,13 +243,6 @@
 
     blockquote > p {
         margin-bottom: 10px;
-    }
-
-    [data-tippy-content] {
-        text-decoration-line: underline;
-        text-decoration-style: dotted;
-        text-decoration-color: gray;
-        cursor: help;
     }
 
     .spoileralert {

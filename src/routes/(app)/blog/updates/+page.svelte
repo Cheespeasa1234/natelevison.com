@@ -1,7 +1,21 @@
 <script lang="ts">
+    import { onMount } from "svelte";
+    import tippy from "tippy.js";
     import { generalSeoTags } from "$lib/frontend_util";
+    import { glossarizeParagraph } from "$lib/glossarizer";
     import UpdatePost from "./UpdatePost.svelte";
     import Seo from "$lib/components/Seo.svelte";
+
+    let postsEl: HTMLDivElement;
+
+    onMount(() => {
+        postsEl.querySelectorAll("p").forEach(glossarizeParagraph);
+        tippy(postsEl.querySelectorAll("[data-tippy-content]"), {
+            appendTo: document.body,
+            inertia: true,
+            animation: "scale",
+        });
+    });
 </script>
 
 <svelte:head>
@@ -20,7 +34,7 @@
         <button class="btn btn-primary back-btn">Back to blog</button>
     </a>
 </div>
-<div class="posts-container">
+<div bind:this={postsEl} class="posts-container">
     <UpdatePost first id={17} title={"Security Upgrades"} date={"October 25, 2026, 4:38 PM"}>
         <p>
             Even longer time, no see. This update post is regarding recent security changes to this site.

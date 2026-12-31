@@ -33,3 +33,9 @@ p {
 .h4, h4, .h5, h5 {
     font-weight: 500;
 }
+
+/* Words with a definition from the glossarizer */
+.gloss {
+    text-decoration: underline dotted gray;
+    cursor: help;
+}
