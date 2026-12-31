@@ -12,7 +12,8 @@ export const load: PageServerLoad = ({ params, url }) => {
     const searchParams = url.searchParams;
     const allArticleNames = getAllBlogNames();
     let allArticleInfos: BlogArticle[] = allArticleNames.map(name => getBlogArticle(name));
-    allArticleInfos = allArticleInfos.filter(article => !article.info.unlisted);
+    // An article that can't be read is undefined. Leave it out instead of losing the whole page.
+    allArticleInfos = allArticleInfos.filter(article => article && !article.info.unlisted);
 
     const name = searchParams.get("name"); // Remove articles that aren't similar to this name
     // const tags = searchParams.get("tags"); // Remove articles that don't have all the tags
@@ -85,7 +86,8 @@ export const load: PageServerLoad = ({ params, url }) => {
     const elapsed = endTime - startTime;
     return {
         data: {
-            results: allArticleInfos,
+            // The page only lists the articles, so don't send what is in them
+            results: allArticleInfos.map(({ info, content }) => ({ info, url: content.url })),
             count: allArticleInfos.length,
             time: elapsed
         },

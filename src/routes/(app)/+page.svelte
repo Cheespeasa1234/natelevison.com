@@ -152,7 +152,7 @@
                         <a href="/about" class="m-1 btn btn-primary">About Me</a>
                         <a href="/projects" class="m-1 btn btn-primary">My Projects</a>
                         <a target="_blank" href="mailto:nate@natelevison.com" class="m-1 btn btn-primary">Email</a>
-                        <a target="_blank" href="https://github.com" class="m-1 btn btn-primary">GitHub Profile</a>
+                        <a target="_blank" href="https://github.com/Cheespeasa1234" class="m-1 btn btn-primary">GitHub Profile</a>
                     </div>
                 </div>
             </div>

@@ -13,12 +13,11 @@
 
     let mounted = $state(false);
 
-    const props = $props();
-    const article: BlogArticle = props.data.article;
-
-    const { info, content } = article;
-    const { id, created, tags, name, title, enableGlossary, starred, unlisted } = info;
-    const { type, text, projectData } = content;
+    // These are derived because a link to another article swaps the data without reloading the page
+    const { data } = $props();
+    const article: BlogArticle = $derived(data.article);
+    const { created, tags, title, enableGlossary } = $derived(article.info);
+    const { type, text, projectData } = $derived(article.content);
 
     function wordCount(text: string): number {
         // let count: number = 0;
@@ -62,7 +61,13 @@
         hljs.registerLanguage('gdscript', gdscript4);
         hljs.registerAliases(["godot", "gd"], { languageName: "gdscript" });
         mounted = true;
-        const codeBlocks = document.querySelectorAll("pre>code");
+    });
+
+    // Runs for the first article, and again for every article after it
+    $effect(() => {
+        if (!mounted || !text) return;
+
+        const codeBlocks = contentEl.querySelectorAll("pre>code");
         codeBlocks.forEach((codeBlock: any) => {
             hljs.highlightElement(codeBlock);
         });
@@ -83,10 +88,10 @@
         wordCountEst = wordCount(contentEl.innerText);
     });
 
-    const tagList = tags.filter(Boolean); // An empty <tag> comes through as undefined
-    const seoDesc = type === "project"
+    const tagList = $derived(tags.filter(Boolean)); // An empty <tag> comes through as undefined
+    const seoDesc = $derived(type === "project"
         ? `A description of Nate Levison's project called ${title}.`
-        : `A blog article ${tagList.length ? `about ${tagList.join(", ")}, ` : ""}called ${title}, written by Nate Levison`;
+        : `A blog article ${tagList.length ? `about ${tagList.join(", ")}, ` : ""}called ${title}, written by Nate Levison`);
 </script>
 
 <Seo title="{title} - Blog" desc={seoDesc} keys={tagList} type="article" published={new Date(created)} />

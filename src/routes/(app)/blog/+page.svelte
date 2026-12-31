@@ -1,11 +1,11 @@
 <script lang="ts">
-    import { onMount } from "svelte";
+    import { afterNavigate } from "$app/navigation";
     import PostResult from "$lib/components/PostResult.svelte";
     import Seo from "$lib/components/Seo.svelte";
 
     const { data } = $props();
-    const { message, success } = data;
-    const { results, count, time } = data.data;
+    const { message, success } = $derived(data);
+    const { results, count, time } = $derived(data.data);
 
     function getColor(word: string): string {
         let hash = 0;
@@ -44,15 +44,16 @@
         sortMethods.unshift(element);
     }
 
-    onMount(() => {
+    // Runs when the page opens, and when a link changes the search without reloading it
+    afterNavigate(() => {
         sortMethods = [ "relevance", "date", "id" ];
         const urlParams = new URLSearchParams(window.location.search);
         const sort = urlParams.get("sort");
         const index = sortMethods.indexOf(sort);
         if (index !== -1) {
-            moveToTop(index);2
+            moveToTop(index);
         }
-        paramName = urlParams.get("name") ?? "Search..."
+        paramName = urlParams.get("name") ?? ""
     });
 </script>
 
@@ -63,7 +64,7 @@
 
 <main>
     <div class="input-group" style="width: fit-content">
-        <input bind:value={paramName} type="text" class="form-control" placeholder="Search term" aria-label="Search term" aria-describedby="button-addon2">
+        <input bind:value={paramName} type="text" class="form-control" placeholder="Search..." aria-label="Search term" aria-describedby="button-addon2">
         <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-label="sort" aria-expanded="false">
             <i class="fas fa-sort"></i>
         </button>
