@@ -7,7 +7,7 @@
         <tag>ideas</tag>
         <name>i-am-reading-too-fast</name>
         <title>I am reading too fast</title>
-        <enableGlossary></enableGlossary>
+        <!-- <enableGlossary></enableGlossary> -->
     </info>
     <content>
         <html>i-am-reading-too-fast.html</html>

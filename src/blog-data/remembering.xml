@@ -7,7 +7,7 @@
         <tag>grandma-alzheimers</tag>
         <name>remembering</name>
         <title>Remembering (Forgetting pt. 2)</title>
-        <enableGlossary></enableGlossary>
+        <!-- <enableGlossary></enableGlossary> -->
     </info>
     <content>
         <html>remembering.html</html>

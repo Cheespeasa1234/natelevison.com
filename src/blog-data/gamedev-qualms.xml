@@ -8,6 +8,7 @@
         <tag>java</tag>
         <name>gamedev-qualms</name>
         <title>My qualms with Game Development</title>
+        <enableGlossary></enableGlossary>
     </info>
     <content>
         <html>gamedev-qualms.html</html>
