@@ -12,7 +12,7 @@ describe("glossarizeParagraph", () => {
     p.innerHTML = "The API is useful.";
     glossarizeParagraph(p);
     expect(p.innerHTML).toContain(
-      `<span class="gloss" data-tippy-content="Short for Application Programming Interface- a method for two aspects of a complex program, or even separate programs, to communicate.">API</span>`
+      `<span class="gloss" data-tippy-content="An API, or Application Programming Interface, consists of functions and protocols that enable one software program or application to interact with another.">API</span>`
     );
   });
 
@@ -26,7 +26,7 @@ describe("glossarizeParagraph", () => {
   it("wraps JS alias correctly", () => {
     p.innerHTML = "JS is widely used.";
     glossarizeParagraph(p);
-    expect(p.innerHTML).toContain("JavaScript is a programming language");
+    expect(p.innerHTML).toContain("JS is a common abbreviation for JavaScript");
     expect(p.innerHTML).toContain(">JS<");
   });
 
@@ -55,10 +55,37 @@ describe("glossarizeParagraph", () => {
     expect(p.innerHTML).toMatch(/<\/span> and more CSS\.$/);
   });
 
-  it("explains JS once when both names are used", () => {
+  it("explains JavaScript and JS separately, since each has its own definition", () => {
     p.innerHTML = "JavaScript, or JS.";
     glossarizeParagraph(p);
-    expect(p.querySelectorAll(".gloss")).toHaveLength(1);
+    expect([...p.querySelectorAll(".gloss")].map(e => e.textContent)).toEqual(["JavaScript", "JS"]);
+  });
+
+  it("ignores capitals and keeps the word as it was written", () => {
+    p.innerHTML = "The Server runs java swing. NESTING is bad.";
+    glossarizeParagraph(p);
+    expect([...p.querySelectorAll(".gloss")].map(e => e.textContent)).toEqual(["Server", "java swing", "NESTING"]);
+    expect(p.textContent).toBe("The Server runs java swing. NESTING is bad.");
+  });
+
+  it("explains plurals", () => {
+    p.innerHTML = "Two servers and three APIs.";
+    glossarizeParagraph(p);
+    expect([...p.querySelectorAll(".gloss")].map(e => e.textContent)).toEqual(["servers", "APIs"]);
+  });
+
+  it("explains Node.js once, and skips file extensions", () => {
+    p.innerHTML = "Run index.html with Node.js.";
+    glossarizeParagraph(p);
+    expect([...p.querySelectorAll(".gloss")].map(e => e.textContent)).toEqual(["Node"]);
+  });
+
+  it("never puts a definition inside of another one", () => {
+    p.innerHTML = "HTML, JavaScript, TypeScript, a backend server, a domain, DNS and Nginx.";
+    glossarizeParagraph(p);
+    glossarizeParagraph(p);
+    expect(p.querySelectorAll(".gloss .gloss")).toHaveLength(0);
+    expect(p.textContent).toBe("HTML, JavaScript, TypeScript, a backend server, a domain, DNS and Nginx.");
   });
 
   it("handles every term together without changing the text or other tags", () => {
